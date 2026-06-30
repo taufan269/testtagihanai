@@ -1,0 +1,27 @@
+<table class="table">
+  <thead>
+    <tr>
+      <th>Pelanggan</th>
+      <th>Periode</th>
+      <th>Jumlah</th>
+      <th>Tanggal Bayar</th>
+      <th>Metode</th>
+      <th>Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% payments.forEach(p => { %>
+    <tr>
+      <td><%= p.customer_name %></td>
+      <td><%= p.invoice_month %></td>
+      <td>Rp <%= Number(p.amount).toLocaleString('id-ID') %></td>
+      <td><%= p.payment_date %></td>
+      <td><%= p.payment_method %></td>
+      <td><a href="/payments/delete/<%= p.id %>" class="btn btn-sm btn-danger" onclick="return confirm('Yakin hapus?')">Hapus</a></td>
+    </tr>
+    <% }) %>
+    <% if (payments.length === 0) { %>
+    <tr><td colspan="6" class="text-center">Belum ada pembayaran</td></tr>
+    <% } %>
+  </tbody>
+</table>

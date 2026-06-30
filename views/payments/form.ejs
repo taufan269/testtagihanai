@@ -1,0 +1,37 @@
+<div class="card">
+  <div class="card-header"><h2>Pembayaran Tagihan</h2></div>
+  <table class="table">
+    <tr><td>Pelanggan</td><td><%= invoice.customer_name %></td></tr>
+    <tr><td>Periode</td><td><%= invoice.month %></td></tr>
+    <tr><td>Jumlah Tagihan</td><td><strong>Rp <%= Number(invoice.amount).toLocaleString('id-ID') %></strong></td></tr>
+  </table>
+</div>
+
+<form method="POST" action="/payments/add" class="form mt">
+  <input type="hidden" name="invoice_id" value="<%= invoice.id %>">
+  <input type="hidden" name="customer_id" value="<%= invoice.customer_id %>">
+  <div class="form-group">
+    <label>Jumlah Bayar (Rp)</label>
+    <input type="number" name="amount" value="<%= invoice.amount %>" required>
+  </div>
+  <div class="form-group">
+    <label>Tanggal Bayar</label>
+    <input type="date" name="payment_date" value="<%= new Date().toISOString().split('T')[0] %>" required>
+  </div>
+  <div class="form-group">
+    <label>Metode Pembayaran</label>
+    <select name="payment_method">
+      <option value="cash">Tunai</option>
+      <option value="transfer">Transfer Bank</option>
+      <option value="qris">QRIS</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label>Keterangan</label>
+    <textarea name="notes" rows="2"></textarea>
+  </div>
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">Konfirmasi Pembayaran</button>
+    <a href="/invoices" class="btn">Batal</a>
+  </div>
+</form>

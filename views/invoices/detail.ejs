@@ -1,0 +1,20 @@
+<div class="card">
+  <div class="card-header">
+    <h2>Tagihan #<%= invoice.id %></h2>
+    <span class="badge badge-<%= invoice.status === 'paid' ? 'success' : 'warning' %>"><%= invoice.status %></span>
+  </div>
+  <table class="table">
+    <tr><td>Pelanggan</td><td><%= invoice.customer_name %></td></tr>
+    <tr><td>Alamat</td><td><%= invoice.address || '-' %></td></tr>
+    <tr><td>Paket</td><td><%= invoice.package_name || '-' %> (<%= invoice.speed || '-' %>)</td></tr>
+    <tr><td>Periode</td><td><%= invoice.month %></td></tr>
+    <tr><td>Jumlah</td><td><strong>Rp <%= Number(invoice.amount).toLocaleString('id-ID') %></strong></td></tr>
+    <tr><td>Jatuh Tempo</td><td><%= invoice.due_date %></td></tr>
+  </table>
+  <div class="card-actions">
+    <% if (invoice.status !== 'paid') { %>
+    <a href="/invoices/pay/<%= invoice.id %>" class="btn btn-primary">Bayar Sekarang</a>
+    <% } %>
+    <a href="/invoices" class="btn">Kembali</a>
+  </div>
+</div>

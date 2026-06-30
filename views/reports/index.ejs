@@ -1,0 +1,55 @@
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-value">Rp <%= Number(totalRevenue).toLocaleString('id-ID') %></div>
+    <div class="stat-label">Total Pendapatan</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value"><%= summary.paid.count %></div>
+    <div class="stat-label">Tagihan Lunas</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value"><%= summary.unpaid.count %></div>
+    <div class="stat-label">Tagihan Belum Lunas</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">Rp <%= Number(summary.unpaid.total).toLocaleString('id-ID') %></div>
+    <div class="stat-label">Total Piutang</div>
+  </div>
+</div>
+
+<div class="card mt">
+  <div class="card-header"><h2>Status Pelanggan</h2></div>
+  <table class="table">
+    <thead>
+      <tr><th>Status</th><th>Jumlah</th></tr>
+    </thead>
+    <tbody>
+      <% customerStats.forEach(s => { %>
+      <tr>
+        <td><span class="badge badge-<%= s.status === 'active' ? 'success' : s.status === 'suspended' ? 'warning' : 'danger' %>"><%= s.status %></span></td>
+        <td><%= s.count %></td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<div class="card mt">
+  <div class="card-header"><h2>Pendapatan Bulanan (12 Bulan Terakhir)</h2></div>
+  <table class="table">
+    <thead>
+      <tr><th>Bulan</th><th>Pendapatan</th></tr>
+    </thead>
+    <tbody>
+      <% monthlyRevenue.forEach(r => { %>
+      <tr>
+        <td><%= r.month %></td>
+        <td>Rp <%= Number(r.total).toLocaleString('id-ID') %></td>
+      </tr>
+      <% }) %>
+      <% if (monthlyRevenue.length === 0) { %>
+      <tr><td colspan="2" class="text-center">Belum ada data</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>

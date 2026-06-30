@@ -1,0 +1,27 @@
+<a href="/packages/add" class="btn btn-primary mb">+ Tambah Paket</a>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Nama Paket</th>
+      <th>Kecepatan</th>
+      <th>Harga</th>
+      <th>Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% packages.forEach(p => { %>
+    <tr>
+      <td><%= p.name %></td>
+      <td><%= p.speed %></td>
+      <td>Rp <%= Number(p.price).toLocaleString('id-ID') %></td>
+      <td class="actions">
+        <a href="/packages/edit/<%= p.id %>" class="btn btn-sm">Edit</a>
+        <a href="/packages/delete/<%= p.id %>" class="btn btn-sm btn-danger" onclick="return confirm('Yakin hapus?')">Hapus</a>
+      </td>
+    </tr>
+    <% }) %>
+    <% if (packages.length === 0) { %>
+    <tr><td colspan="4" class="text-center">Belum ada paket</td></tr>
+    <% } %>
+  </tbody>
+</table>

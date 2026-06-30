@@ -1,0 +1,49 @@
+<a href="/invoices/generate" class="btn btn-primary mb">+ Generate Tagihan</a>
+
+<div class="stats-grid mb">
+  <div class="stat-card">
+    <div class="stat-value"><%= summary.unpaid.count %></div>
+    <div class="stat-label">Belum Dibayar</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">Rp <%= Number(summary.unpaid.total).toLocaleString('id-ID') %></div>
+    <div class="stat-label">Total Piutang</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">Rp <%= Number(summary.paid.total).toLocaleString('id-ID') %></div>
+    <div class="stat-label">Telah Dibayar</div>
+  </div>
+</div>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Pelanggan</th>
+      <th>Periode</th>
+      <th>Jumlah</th>
+      <th>Jatuh Tempo</th>
+      <th>Status</th>
+      <th>Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% invoices.forEach(i => { %>
+    <tr>
+      <td><%= i.customer_name %></td>
+      <td><%= i.month %></td>
+      <td>Rp <%= Number(i.amount).toLocaleString('id-ID') %></td>
+      <td><%= i.due_date %></td>
+      <td><span class="badge badge-<%= i.status === 'paid' ? 'success' : 'warning' %>"><%= i.status %></span></td>
+      <td class="actions">
+        <a href="/invoices/view/<%= i.id %>" class="btn btn-sm">Detail</a>
+        <% if (i.status !== 'paid') { %>
+        <a href="/invoices/pay/<%= i.id %>" class="btn btn-sm btn-primary">Bayar</a>
+        <% } %>
+      </td>
+    </tr>
+    <% }) %>
+    <% if (invoices.length === 0) { %>
+    <tr><td colspan="6" class="text-center">Belum ada tagihan</td></tr>
+    <% } %>
+  </tbody>
+</table>

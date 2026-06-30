@@ -1,0 +1,50 @@
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-value"><%= customers.length %></div>
+    <div class="stat-label">Total Pelanggan</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value"><%= activeCustomers %></div>
+    <div class="stat-label">Pelanggan Aktif</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value"><%= summary.unpaid.count %></div>
+    <div class="stat-label">Tagihan Belum Dibayar</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">Rp <%= Number(totalRevenue).toLocaleString('id-ID') %></div>
+    <div class="stat-label">Total Pendapatan</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h2>Ringkasan Tagihan</h2>
+  </div>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Status</th>
+        <th>Jumlah</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge badge-success">Lunas</span></td>
+        <td><%= summary.paid.count %></td>
+        <td>Rp <%= Number(summary.paid.total).toLocaleString('id-ID') %></td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-warning">Belum Dibayar</span></td>
+        <td><%= summary.unpaid.count %></td>
+        <td>Rp <%= Number(summary.unpaid.total).toLocaleString('id-ID') %></td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-danger">Terlambat</span></td>
+        <td><%= summary.overdue.count %></td>
+        <td>Rp <%= Number(summary.overdue.total).toLocaleString('id-ID') %></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
